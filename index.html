@@ -10,11 +10,13 @@
     <style>
         :root {
             --bg: #000000;
-            --fg: #ffffff;
-            --muted: #808080;
-            --subtle: #555555;
-            --line: #222222;
-            --line-strong: #444444;
+            --fg: #ff7a00;
+            --fg-hi: #ff9c42;
+            --muted: rgba(255, 122, 0, 0.64);
+            --subtle: rgba(255, 122, 0, 0.42);
+            --line: rgba(255, 122, 0, 0.22);
+            --line-strong: rgba(255, 122, 0, 0.45);
+            --line-key: rgba(255, 122, 0, 0.58);
             --font-sans: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
             --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
@@ -45,8 +47,13 @@
             text-decoration: none;
         }
 
+        ::selection {
+            background: var(--fg);
+            color: var(--bg);
+        }
+
         .container {
-            max-width: 680px;
+            max-width: 780px;
             margin: 0 auto;
             padding: clamp(56px, 10vw, 112px) 24px 88px;
         }
@@ -68,10 +75,11 @@
 
         h1 {
             margin: 0 0 14px;
-            font-size: clamp(24px, 5vw, 32px);
+            font-size: clamp(26px, 5vw, 34px);
             font-weight: 500;
             letter-spacing: 0.08em;
             line-height: 1.3;
+            color: var(--fg-hi);
         }
 
         .lead {
@@ -91,19 +99,22 @@
             border: 1px solid var(--fg);
             font-family: var(--font-mono);
             font-size: 13px;
+            font-weight: 600;
             letter-spacing: 0.1em;
-            transition: background-color 120ms ease, color 120ms ease;
+            transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
         }
 
         .cta:hover,
         .cta:focus-visible {
             background: var(--bg);
-            color: var(--fg);
+            color: var(--fg-hi);
+            border-color: var(--fg-hi);
             outline: none;
         }
 
         .cta-date {
-            opacity: 0.6;
+            opacity: 0.65;
+            font-weight: 400;
         }
 
         .cta-arrow {
@@ -123,11 +134,11 @@
 
         /* Sections */
         section {
-            margin-top: 72px;
+            margin-top: 76px;
         }
 
         .section-title {
-            margin: 0 0 24px;
+            margin: 0 0 28px;
             font-family: var(--font-mono);
             font-size: 11px;
             font-weight: 400;
@@ -136,72 +147,206 @@
             text-transform: uppercase;
         }
 
-        /* Controls Table */
-        .controls-table {
-            width: 100%;
-            border-collapse: collapse;
+        /* Controls 2-Column Layout */
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 56px;
+            align-items: start;
         }
 
-        .controls-table th,
-        .controls-table td {
-            padding: 13px 0;
-            text-align: left;
-            vertical-align: baseline;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .controls-table thead th {
-            padding-top: 0;
-            padding-bottom: 12px;
-            font-family: var(--font-mono);
-            font-size: 11px;
-            font-weight: 400;
-            letter-spacing: 0.12em;
-            color: var(--subtle);
-            text-transform: uppercase;
-            border-bottom-color: var(--line-strong);
-        }
-
-        .controls-table th.col-action,
-        .controls-table td.col-action {
-            width: 34%;
-            padding-right: 16px;
-        }
-
-        .controls-table td.col-action {
-            color: var(--fg);
-            font-size: 13px;
-            letter-spacing: 0.02em;
-        }
-
-        .controls-table td.col-key,
-        .controls-table td.col-pad {
-            width: 33%;
-            padding-right: 12px;
+        .device-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 14px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--line-strong);
             font-family: var(--font-mono);
             font-size: 12px;
-            color: #cccccc;
-            letter-spacing: 0.02em;
+            letter-spacing: 0.14em;
+            color: var(--fg-hi);
+            text-transform: uppercase;
         }
 
-        .controls-table td.col-pad {
-            padding-right: 0;
-        }
-
-        .controls-table .sub {
+        .device-icon {
             display: block;
-            margin-top: 2px;
-            font-family: var(--font-sans);
+            flex-shrink: 0;
+            color: var(--fg);
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .control-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+        }
+
+        .key-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .key-sep {
+            margin: 0 4px;
+            font-family: var(--font-mono);
             font-size: 11px;
             color: var(--subtle);
         }
 
+        /* Keyboard Keycaps: Crisp Rounded Squares */
+        .key {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 33px;
+            height: 33px;
+            padding: 0 9px;
+            border: 1px solid var(--line-key);
+            border-radius: 5px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1;
+            color: var(--fg-hi);
+            letter-spacing: 0.02em;
+        }
+
+        .key-wide {
+            padding: 0 12px;
+        }
+
+        /* Gamepad Controls: Distinct Physical Silhouettes */
+        .pad-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 33px;
+            height: 33px;
+            border: 1px solid var(--line-key);
+            border-radius: 50%;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1;
+            color: var(--fg-hi);
+        }
+
+        .pad-bumper {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            height: 29px;
+            padding: 0 13px;
+            border: 1px solid var(--line-key);
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            line-height: 1;
+            color: var(--fg-hi);
+            letter-spacing: 0.04em;
+        }
+
+        .pad-meta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 27px;
+            padding: 0 12px;
+            border: 1px solid var(--line-key);
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            line-height: 1;
+            color: var(--fg-hi);
+            letter-spacing: 0.03em;
+        }
+
+        .pad-dpad {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 33px;
+            padding: 0 12px 0 9px;
+            border: 1px solid var(--fg);
+            border-radius: 5px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1;
+            color: var(--fg-hi);
+        }
+
+        .pad-stick {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 33px;
+            padding: 0 12px 0 6px;
+            border: 1px solid var(--line-key);
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1;
+            color: var(--muted);
+        }
+
+        .pad-stick-cap {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 21px;
+            height: 21px;
+            border: 1px solid var(--line-key);
+            border-radius: 50%;
+            font-size: 10px;
+            color: var(--fg-hi);
+        }
+
+        /* Device Footnotes */
+        .device-notes {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+
+        .device-notes p {
+            margin: 0;
+        }
+
+        .device-notes .mono {
+            font-family: var(--font-mono);
+            color: var(--fg-hi);
+        }
+
+        .device-notes .recommend {
+            color: var(--fg-hi);
+        }
+
+        /* Touch Row */
         .touch-row {
+            margin-top: 36px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
             display: flex;
             flex-wrap: wrap;
-            gap: 8px 24px;
-            margin-top: 20px;
-            padding: 0;
+            align-items: baseline;
+            gap: 8px 20px;
             font-size: 12px;
             color: var(--muted);
         }
@@ -209,15 +354,15 @@
         .touch-label {
             font-family: var(--font-mono);
             font-size: 11px;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.14em;
             color: var(--subtle);
             text-transform: uppercase;
-            min-width: 64px;
+            min-width: 56px;
         }
 
         /* Minimal Details */
         details.staff {
-            margin-top: 28px;
+            margin-top: 20px;
             border-top: 1px solid var(--line);
             padding-top: 16px;
         }
@@ -252,11 +397,21 @@
 
         details.staff summary:hover,
         details.staff[open] summary {
-            color: var(--muted);
+            color: var(--fg);
         }
 
-        .staff-body {
-            margin-top: 16px;
+        .staff-grid {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px 56px;
+        }
+
+        .staff-hold {
+            margin-left: 6px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--subtle);
         }
 
         /* Archive List */
@@ -284,7 +439,7 @@
             font-family: var(--font-mono);
             font-size: 13px;
             letter-spacing: 0.04em;
-            color: var(--fg);
+            color: var(--fg-hi);
         }
 
         .archive-note {
@@ -300,7 +455,7 @@
             font-family: var(--font-mono);
             font-size: 10px;
             letter-spacing: 0.12em;
-            color: var(--fg);
+            color: var(--fg-hi);
             text-transform: uppercase;
         }
 
@@ -315,7 +470,7 @@
         .archive-link:focus-visible .archive-note,
         .archive-link:hover .archive-arrow,
         .archive-link:focus-visible .archive-arrow {
-            color: var(--fg);
+            color: var(--fg-hi);
         }
 
         .archive-link:hover .archive-arrow,
@@ -342,56 +497,19 @@
         }
 
         /* Responsive */
+        @media (max-width: 720px) {
+            .controls-grid,
+            .staff-grid {
+                grid-template-columns: 1fr;
+                gap: 44px;
+            }
+        }
+
         @media (max-width: 560px) {
             .cta {
                 width: 100%;
                 justify-content: space-between;
                 padding: 15px 20px;
-            }
-
-            .controls-table thead {
-                display: none;
-            }
-
-            .controls-table tr {
-                display: block;
-                padding: 14px 0;
-                border-bottom: 1px solid var(--line);
-            }
-
-            .controls-table td {
-                display: block;
-                width: 100% !important;
-                padding: 0 !important;
-                border-bottom: none;
-            }
-
-            .controls-table td.col-action {
-                margin-bottom: 6px;
-            }
-
-            .controls-table td.col-key,
-            .controls-table td.col-pad {
-                display: flex;
-                gap: 12px;
-                margin-top: 3px;
-                font-size: 12px;
-            }
-
-            .controls-table td.col-key::before {
-                content: "KEY";
-                min-width: 36px;
-                color: var(--subtle);
-                font-size: 10px;
-                letter-spacing: 0.1em;
-            }
-
-            .controls-table td.col-pad::before {
-                content: "PAD";
-                min-width: 36px;
-                color: var(--subtle);
-                font-size: 10px;
-                letter-spacing: 0.1em;
             }
 
             .archive-link {
@@ -435,52 +553,138 @@
         <section aria-labelledby="controls-heading">
             <h2 id="controls-heading" class="section-title">Controls</h2>
 
-            <table class="controls-table">
-                <thead>
-                    <tr>
-                        <th class="col-action">Action</th>
-                        <th>Keyboard</th>
-                        <th>Gamepad</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="col-action">移動</td>
-                        <td class="col-key">Arrow / WASD</td>
-                        <td class="col-pad">D-Pad / Left Stick</td>
-                    </tr>
-                    <tr>
-                        <td class="col-action">ショット・調べる・決定</td>
-                        <td class="col-key">Z / J / Space / Enter</td>
-                        <td class="col-pad">A / X</td>
-                    </tr>
-                    <tr>
-                        <td class="col-action">ボム・キャンセル</td>
-                        <td class="col-key">X / K / Esc</td>
-                        <td class="col-pad">B</td>
-                    </tr>
-                    <tr>
-                        <td class="col-action">向き固定（カニ歩き）</td>
-                        <td class="col-key">C / L (Hold)</td>
-                        <td class="col-pad">LB / LT (Hold)</td>
-                    </tr>
-                    <tr>
-                        <td class="col-action">会話スキップ</td>
-                        <td class="col-key">X / K (Hold 0.4s)</td>
-                        <td class="col-pad">B / Start (Hold 0.4s)</td>
-                    </tr>
-                    <tr>
-                        <td class="col-action">マップ開閉</td>
-                        <td class="col-key">M</td>
-                        <td class="col-pad">Select / Start</td>
-                    </tr>
-                    <tr>
-                        <td class="col-action">フルスクリーン切替</td>
-                        <td class="col-key">Alt + Enter</td>
-                        <td class="col-pad">—</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="controls-grid">
+                <!-- Keyboard -->
+                <div class="device-block">
+                    <div class="device-head">
+                        <svg class="device-icon" width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+                            <rect x="0.5" y="0.5" width="17" height="11" rx="1.5" stroke="currentColor" />
+                            <path d="M3 4H5M7 4H9M11 4H13M15 4H15.5M3 6.5H5M7 6.5H9M11 6.5H13M5 9H13" stroke="currentColor" stroke-linecap="square" />
+                        </svg>
+                        <span>Keyboard</span>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label">移動</span>
+                        <div class="key-row">
+                            <kbd class="key">W</kbd>
+                            <kbd class="key">A</kbd>
+                            <kbd class="key">S</kbd>
+                            <kbd class="key">D</kbd>
+                            <span class="key-sep">or</span>
+                            <kbd class="key">↑</kbd>
+                            <kbd class="key">←</kbd>
+                            <kbd class="key">↓</kbd>
+                            <kbd class="key">→</kbd>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label">ショット・調べる・決定</span>
+                        <div class="key-row">
+                            <kbd class="key">Z</kbd>
+                            <kbd class="key">J</kbd>
+                            <kbd class="key key-wide">Space</kbd>
+                            <kbd class="key key-wide">Enter</kbd>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label">ボム・キャンセル</span>
+                        <div class="key-row">
+                            <kbd class="key">X</kbd>
+                            <kbd class="key">K</kbd>
+                            <kbd class="key key-wide">Esc</kbd>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label">向き固定（長押し）</span>
+                        <div class="key-row">
+                            <kbd class="key">C</kbd>
+                            <kbd class="key">L</kbd>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label">マップ開閉</span>
+                        <div class="key-row">
+                            <kbd class="key">M</kbd>
+                        </div>
+                    </div>
+
+                    <div class="device-notes">
+                        <p><span class="mono">X / K</span> 長押し（0.4秒）：会話スキップ</p>
+                        <p><span class="mono">Alt + Enter</span>：フルスクリーン切替</p>
+                    </div>
+                </div>
+
+                <!-- Gamepad -->
+                <div class="device-block">
+                    <div class="device-head">
+                        <svg class="device-icon" width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true">
+                            <rect x="0.5" y="1" width="17" height="10" rx="4.5" stroke="currentColor" />
+                            <path d="M5.5 4V8M3.5 6H7.5" stroke="currentColor" stroke-linecap="square" />
+                            <circle cx="12.2" cy="7.2" r="0.85" fill="currentColor" />
+                            <circle cx="14.2" cy="5.2" r="0.85" fill="currentColor" />
+                        </svg>
+                        <span>Gamepad</span>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label">移動</span>
+                        <div class="key-row">
+                            <span class="pad-dpad">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                    <path d="M4.5 1H7.5V4.5H11V7.5H7.5V11H4.5V7.5H1V4.5H4.5V1Z" stroke="currentColor" stroke-width="1" />
+                                </svg>
+                                <span>D-Pad</span>
+                            </span>
+                            <span class="key-sep">or</span>
+                            <span class="pad-stick">
+                                <span class="pad-stick-cap">L</span>
+                                <span>Stick</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label">ショット・調べる・決定</span>
+                        <div class="key-row">
+                            <span class="pad-btn">A</span>
+                            <span class="pad-btn">X</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label">ボム・キャンセル</span>
+                        <div class="key-row">
+                            <span class="pad-btn">B</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label">向き固定（長押し）</span>
+                        <div class="key-row">
+                            <span class="pad-bumper">LB</span>
+                            <span class="pad-bumper">LT</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <span class="control-label">マップ開閉</span>
+                        <div class="key-row">
+                            <span class="pad-meta">Select</span>
+                            <span class="pad-meta">Start</span>
+                        </div>
+                    </div>
+
+                    <div class="device-notes">
+                        <p><span class="mono">B / Start</span> 長押し（0.4秒）：会話スキップ</p>
+                        <p class="recommend">※ Windows環境では方向パッド（D-Pad）での移動を推奨します。</p>
+                    </div>
+                </div>
+            </div>
 
             <div class="touch-row">
                 <span class="touch-label">Touch</span>
@@ -489,21 +693,49 @@
 
             <details class="staff">
                 <summary>Showcase / Debug Commands</summary>
-                <div class="staff-body">
-                    <table class="controls-table">
-                        <tbody>
-                            <tr>
-                                <td class="col-action">デバッグメニュー</td>
-                                <td class="col-key">Ctrl + Shift + D</td>
-                                <td class="col-pad">LB + RB + Start/Select (0.5s)</td>
-                            </tr>
-                            <tr>
-                                <td class="col-action">タイトルへリセット</td>
-                                <td class="col-key">F5</td>
-                                <td class="col-pad">LT + RT + Start/Select (1.0s)</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="staff-grid">
+                    <div>
+                        <div class="control-group">
+                            <span class="control-label">デバッグメニュー（Keyboard）</span>
+                            <div class="key-row">
+                                <kbd class="key key-wide">Ctrl</kbd>
+                                <span class="key-sep">+</span>
+                                <kbd class="key key-wide">Shift</kbd>
+                                <span class="key-sep">+</span>
+                                <kbd class="key">D</kbd>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <span class="control-label">タイトルへリセット（Keyboard）</span>
+                            <div class="key-row">
+                                <kbd class="key key-wide">F5</kbd>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="control-group">
+                            <span class="control-label">デバッグメニュー（Gamepad）</span>
+                            <div class="key-row">
+                                <span class="pad-bumper">LB</span>
+                                <span class="key-sep">+</span>
+                                <span class="pad-bumper">RB</span>
+                                <span class="key-sep">+</span>
+                                <span class="pad-meta">Start / Select</span>
+                                <span class="staff-hold">0.5s</span>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <span class="control-label">タイトルへリセット（Gamepad）</span>
+                            <div class="key-row">
+                                <span class="pad-bumper">LT</span>
+                                <span class="key-sep">+</span>
+                                <span class="pad-bumper">RT</span>
+                                <span class="key-sep">+</span>
+                                <span class="pad-meta">Start / Select</span>
+                                <span class="staff-hold">1.0s</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </details>
         </section>
