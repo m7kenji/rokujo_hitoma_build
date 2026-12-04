@@ -7,22 +7,20 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>ロクジョーヒトマ — Web Build</title>
     <link rel="icon" href="./favicon.ico" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" />
     <style>
         :root {
             /* 4-Color Palette: Black, White, Gray, Orange (Accent) */
             --black: #000000;
             --white: #ffffff;
             --gray: #a3a3a3;
-            --gray-line: #333333;
             --gray-key: #666666;
             --orange: #ff7a00;
+            --orange-line: rgba(255, 122, 0, 0.42);
+            --orange-line-strong: rgba(255, 122, 0, 0.8);
 
-            /* Universal Design Typography */
-            --font-ud: "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
-            --font-ud-mono: "BIZ UDGothic", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+            /* Typography */
+            --font-ud: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+            --font-ud-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
 
         *, *::before, *::after {
@@ -68,7 +66,7 @@
         /* Header */
         header {
             padding-bottom: 56px;
-            border-bottom: 1px solid var(--gray-line);
+            border-bottom: 1px solid var(--orange-line-strong);
         }
 
         .eyebrow {
@@ -113,7 +111,11 @@
             transition: background-color 120ms ease, color 120ms ease;
         }
 
-        .cta:hover,
+        .cta:hover {
+            background: var(--black);
+            color: var(--orange);
+        }
+
         .cta:focus-visible {
             background: var(--black);
             color: var(--orange);
@@ -168,7 +170,7 @@
             gap: 10px;
             padding-bottom: 14px;
             margin-bottom: 24px;
-            border-bottom: 1px solid var(--gray-key);
+            border-bottom: 1px solid var(--orange-line-strong);
             font-family: var(--font-ud-mono);
             font-size: 0.9375rem;
             font-weight: 700;
@@ -336,7 +338,7 @@
         .device-notes {
             margin-top: 26px;
             padding-top: 18px;
-            border-top: 1px solid var(--gray-line);
+            border-top: 1px solid var(--orange-line);
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -369,7 +371,7 @@
         .touch-row {
             margin-top: 40px;
             padding-top: 20px;
-            border-top: 1px solid var(--gray-line);
+            border-top: 1px solid var(--orange-line);
             display: flex;
             flex-wrap: wrap;
             align-items: baseline;
@@ -391,7 +393,7 @@
         /* Minimal Details */
         details.staff {
             margin-top: 22px;
-            border-top: 1px solid var(--gray-line);
+            border-top: 1px solid var(--orange-line);
             padding-top: 18px;
         }
 
@@ -454,11 +456,11 @@
             list-style: none;
             margin: 0;
             padding: 0;
-            border-top: 1px solid var(--gray-line);
+            border-top: 1px solid var(--orange-line);
         }
 
         .archive-item {
-            border-bottom: 1px solid var(--gray-line);
+            border-bottom: 1px solid var(--orange-line);
         }
 
         .archive-link {
@@ -524,7 +526,7 @@
         footer {
             margin-top: 88px;
             padding-top: 24px;
-            border-top: 1px solid var(--gray-line);
+            border-top: 1px solid var(--orange-line);
             display: flex;
             justify-content: space-between;
             align-items: center;
