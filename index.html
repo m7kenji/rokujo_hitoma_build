@@ -79,12 +79,15 @@
         }
 
         h1 {
-            margin: 0 0 14px;
-            font-size: clamp(1.75rem, 5vw, 2.25rem);
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            line-height: 1.35;
-            color: var(--white);
+            margin: 0 0 18px;
+            line-height: 1;
+        }
+
+        .title-logo {
+            display: block;
+            width: min(360px, 100%);
+            height: auto;
+            margin-left: -4px;
         }
 
         .lead {
@@ -578,7 +581,9 @@
     <main class="container">
         <header>
             <p class="eyebrow">Rokujo Hitoma — Web Build</p>
-            <h1>ロクジョーヒトマ</h1>
+            <h1>
+                <img class="title-logo" src="./logo.png" alt="ロクジョーヒトマ" width="1024" height="173" />
+            </h1>
             <p class="lead">120×120px 1-bit アクションアドベンチャー。</p>
 
             <a class="cta" href="./latest/">
